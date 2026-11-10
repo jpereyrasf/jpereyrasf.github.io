@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Juan Pereyra · Jefe de Personal</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Jefe de Personal y de Producto en Zelcar Games. Más de 500 entrevistas en distintos idiomas, una red de LinkedIn de más de 10 mil personas y herramientas propias de RR.HH.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: una columna editorial; cada proyecto es un "mundo" que tiñe la página al entrar, con un escenario de pantallas que se cruzan. */
+:root{
+  --bg:#EDEFF2; --surface:#FFFFFF; --ink:#101218; --muted:#596072; --line:#D3D8E0;
+  --tint:#EDEFF2; --pc:#101218; --pc-ink:#FFFFFF;
+  --vp:#C8161D; --vp-tint:#F5ECEC;
+  --niva:#6D4CFF; --niva-tint:#ECEAF7;
+  --xera:#D98A00; --xera-tint:#F4EEE2;
+  --rh:#0E8A74; --rh-tint:#E6F0EE;
+  --zg:#2F5BEA; --zg-tint:#E9EDF8;
+  --shadow:0 30px 60px -20px rgba(16,18,24,.28), 0 12px 24px -12px rgba(16,18,24,.18);
+  --f-display:"Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
+  --f-body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0D0F14; --surface:#161922; --ink:#ECEEF3; --muted:#9AA1B2; --line:#262B37; --tint:#0D0F14;
+  --vp:#FF4B50; --vp-tint:#1A0F12; --niva:#9B85FF; --niva-tint:#120F22; --xera:#F5A524; --xera-tint:#17120A; --rh:#2FC4A6; --rh-tint:#0B1715; --zg:#6E8FFF; --zg-tint:#0C1122;
+  --shadow:0 30px 60px -20px rgba(0,0,0,.7), 0 12px 24px -12px rgba(0,0,0,.5); color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0D0F14; --surface:#161922; --ink:#ECEEF3; --muted:#9AA1B2; --line:#262B37; --tint:#0D0F14;
+  --vp:#FF4B50; --vp-tint:#1A0F12; --niva:#9B85FF; --niva-tint:#120F22; --xera:#F5A524; --xera-tint:#17120A; --rh:#2FC4A6; --rh-tint:#0B1715; --zg:#6E8FFF; --zg-tint:#0C1122;
+  --shadow:0 30px 60px -20px rgba(0,0,0,.7), 0 12px 24px -12px rgba(0,0,0,.5); color-scheme:dark }
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--tint);color:var(--ink);font:400 17px/1.6 var(--f-body);transition:background-color .9s ease;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--tint)}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:-.02em}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--pc);outline-offset:3px;border-radius:4px}
+.mono{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+
+/* ---------- barra superior ---------- */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb,var(--tint) 78%,transparent);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent);transition:background-color .9s ease}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.brand{font:800 1.05rem/1 var(--f-display);text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--pc);transition:background-color .6s}
+.top nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.top nav a{font-size:.9rem;text-decoration:none;color:var(--muted);padding:6px 12px;border-radius:999px;white-space:nowrap;transition:color .3s,background-color .3s}
+.top nav a:hover{color:var(--ink)}
+.top nav a.on{color:var(--pc-ink);background:var(--pc)}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--pc);transition:background-color .6s}
+@media (max-width:720px){
+  .top .wrap{gap:10px}
+  .brand{font-size:.95rem;flex:none}
+  .top nav{flex:1;min-width:0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 22px),transparent);padding-inline:10px 18px;scroll-behavior:smooth}
+  .top nav a{font-size:.84rem;padding:6px 10px}
+}
+
+/* ---------- hero ---------- */
+.hero{padding-block:clamp(48px,9vw,110px) clamp(40px,7vw,90px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.hero .kicker{color:var(--muted);display:flex;align-items:center;gap:10px}
+.hero .kicker b{width:8px;height:8px;border-radius:50%;background:#1DB954;box-shadow:0 0 0 0 rgba(29,185,84,.5);animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(29,185,84,0)}100%{box-shadow:0 0 0 0 rgba(29,185,84,0)}}
+.hero h1{font-size:clamp(2.8rem,7.4vw,6.2rem);line-height:.92;font-weight:800;margin-top:18px}
+.hero h1 span{display:block;color:var(--muted);font-weight:400;font-size:.42em;line-height:1.15;letter-spacing:-.01em;margin-top:.5em;max-width:22ch}
+.hero .lead{margin-top:26px;max-width:52ch;color:var(--muted);font-size:1.08rem}
+.hero .lead strong{color:var(--ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:600;font-size:.95rem;text-decoration:none;border:1px solid var(--ink);transition:transform .2s,background-color .2s,color .2s}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+
+.deck{position:relative;aspect-ratio:1.18;max-width:100%;perspective:1400px}
+.deck .card{position:absolute;width:78%;border-radius:12px;overflow:hidden;box-shadow:var(--shadow);background:var(--surface);border:1px solid var(--line);transition:transform .7s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.deck .card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.deck .c1{left:0;top:4%;transform:rotate(-7deg) translate(var(--mx,0),var(--my,0))}
+.deck .c2{left:14%;top:22%;transform:rotate(2deg) translate(calc(var(--mx,0px)*-.6),calc(var(--my,0px)*-.6));z-index:2}
+.deck .c3{left:22%;top:44%;transform:rotate(-2deg) translate(calc(var(--mx,0px)*1.3),calc(var(--my,0px)*1.3));z-index:3}
+.deck .tag{position:absolute;left:10px;bottom:10px;background:rgba(10,12,16,.82);color:#fff;font:500 .68rem/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;padding:6px 8px;border-radius:6px}
+.js .deck .card{animation:deal 1.1s cubic-bezier(.2,.8,.2,1) both}
+.js .deck .c2{animation-delay:.12s}.js .deck .c3{animation-delay:.24s}
+@keyframes deal{from{transform:translate(30%,20%) rotate(12deg) scale(.9)}}
+
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(40px,6vw,70px);border-top:1px solid var(--line)}
+.facts div{padding:18px 18px 0 0}
+.facts b{display:block;font:800 clamp(1.6rem,3vw,2.3rem)/1 var(--f-display);letter-spacing:-.02em}
+.facts span{color:var(--muted);font-size:.9rem}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.deck{max-width:560px;width:100%;justify-self:center}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div{padding-bottom:12px}}
+
+/* ---------- proyectos ---------- */
+.project{padding-block:clamp(70px,10vw,130px);position:relative}
+.p-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:24px;align-items:end;border-bottom:1px solid var(--line);padding-bottom:28px}
+.p-head .mono{color:var(--pc)}
+.p-head h2{font-size:clamp(2.6rem,8vw,6.4rem);line-height:.9;font-weight:800;margin-top:12px}
+.p-head .pitch{font-size:clamp(1.1rem,1.8vw,1.35rem);line-height:1.45;margin-top:18px;max-width:40ch}
+.p-meta{display:grid;gap:6px;text-align:right;color:var(--muted);font-size:.92rem}
+.p-meta b{color:var(--ink);font-weight:600}
+.reveal-title{clip-path:inset(0 0 0 0)}
+.js .reveal-title.pre{clip-path:inset(0 100% 0 0)}
+.reveal-title{transition:clip-path 1.1s cubic-bezier(.7,0,.2,1)}
+@media (max-width:720px){.p-head{grid-template-columns:1fr}.p-meta{text-align:left}}
+
+.p-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:36px}
+.p-body h3{font:600 .78rem/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.p-body p{color:var(--ink);font-size:1rem}
+.p-body ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.p-body li{padding-left:18px;position:relative;font-size:.98rem}
+.p-body li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:2px;background:var(--pc)}
+@media (max-width:860px){.p-body{grid-template-columns:1fr}}
+
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.stack span{font:500 .78rem/1 var(--f-mono);padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:color-mix(in srgb,var(--surface) 60%,transparent)}
+
+/* escenario de pantallas */
+.stage{position:relative;margin-top:clamp(40px,6vw,70px);display:grid;grid-template-columns:minmax(0,1fr);}
+.browser{position:relative;border-radius:14px;overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);transform-origin:50% 0}
+.browser .bar{display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--surface) 85%,var(--line))}
+.browser .bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.browser .bar .url{margin-left:10px;flex:1;min-width:0;font:400 .75rem/1 var(--f-mono);color:var(--muted);background:var(--bg);border-radius:6px;padding:7px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.screens{position:relative;aspect-ratio:16/10;overflow:hidden;cursor:zoom-in;background:var(--bg)}
+.screens img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transform:scale(1.04);transition:opacity .8s ease,transform 6s ease}
+.screens img.on{opacity:1;transform:scale(1)}
+.screens img:first-child{opacity:1}
+.js .screens img:first-child:not(.on){opacity:0}
+.phone{position:absolute;right:clamp(-10px,-2vw,0px);bottom:-48px;width:clamp(150px,19%,230px);border-radius:30px;padding:8px;background:#0B0C10;box-shadow:var(--shadow);z-index:3}
+.phone .scr{border-radius:23px;overflow:hidden;aspect-ratio:390/844;position:relative;background:#000}
+.phone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .8s}
+.phone img.on,.phone img:first-child{opacity:1}
+.js .phone img:first-child:not(.on){opacity:0}
+.phone::before{content:"";position:absolute;top:14px;left:50%;transform:translateX(-50%);width:34%;height:16px;border-radius:10px;background:#0B0C10;z-index:2}
+@media (max-width:720px){.phone{display:none}}
+
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding-right:clamp(0px,22%,260px)}
+.tabs button{font:500 .85rem/1 var(--f-body);color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:999px;padding:9px 14px;cursor:pointer;position:relative;overflow:hidden;transition:color .3s,border-color .3s}
+.tabs button:hover{color:var(--ink);border-color:var(--ink)}
+.tabs button.on{color:var(--pc-ink);background:var(--pc);border-color:var(--pc)}
+.tabs button.on::after{content:"";position:absolute;left:0;bottom:0;height:2px;background:color-mix(in srgb,var(--pc-ink) 70%,transparent);width:100%;transform-origin:0 50%;animation:tick var(--dur,5s) linear forwards}
+.paused .tabs button.on::after{animation-play-state:paused}
+@keyframes tick{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.caption{margin-top:14px;color:var(--muted);font-size:.95rem;min-height:1.6em;padding-right:clamp(0px,22%,260px)}
+@media (max-width:720px){.tabs,.caption{padding-right:0}}
+
+/* bloque de arte (Xerapedia) */
+.art{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin-top:22px}
+.art img{width:100%;height:100%;object-fit:cover;border-radius:12px;display:block;box-shadow:var(--shadow);background:#000}
+.art .stackart{display:grid;gap:14px}
+@media (max-width:720px){.art{grid-template-columns:1fr}}
+
+/* proyecto chico: Zelcar RH */
+.rh{padding-block:clamp(60px,8vw,100px)}
+.rh-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;border:1px solid var(--line);border-radius:18px;padding:clamp(22px,4vw,44px);background:color-mix(in srgb,var(--surface) 70%,transparent)}
+.rh-card h2{font-size:clamp(2rem,4.4vw,3.2rem);font-weight:800;line-height:1;margin-top:10px}
+.rh-card .mono{color:var(--pc)}
+.rh-card p{color:var(--muted);margin-top:14px;max-width:48ch}
+.rh-card ul{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.rh-card li{font-size:.88rem;padding:6px 10px;border-radius:6px;background:color-mix(in srgb,var(--pc) 12%,transparent);color:var(--ink)}
+.week{font-family:var(--f-mono);font-size:.7rem;color:var(--muted);display:grid;grid-template-columns:72px repeat(5,minmax(0,1fr));gap:5px;position:relative}
+.week .h{text-align:center;padding-bottom:4px}
+.week .n{height:22px;border-radius:5px;background:var(--line);filter:blur(2.5px)}
+.week .c{height:22px;border-radius:5px;background:color-mix(in srgb,var(--pc) calc(var(--v)*1%),var(--line));transition:background-color .6s}
+.week .lock{position:absolute;inset:auto 0 -34px 0;text-align:center;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
+@media (max-width:820px){.rh-card{grid-template-columns:1fr}.week{margin-bottom:34px}}
+
+/* cómo trabajo */
+.how{padding-block:clamp(70px,9vw,120px);border-top:1px solid var(--line)}
+.how h2{font-size:clamp(2rem,5vw,3.6rem);font-weight:800;line-height:1;max-width:16ch}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);margin-top:44px;counter-reset:s}
+.steps div{border-top:2px solid var(--ink);padding-top:16px}
+.steps div::before{counter-increment:s;content:"0" counter(s);font:500 .78rem/1 var(--f-mono);color:var(--muted)}
+.steps b{display:block;font:600 1.15rem/1.25 var(--f-display);margin:10px 0 8px}
+.steps p{color:var(--muted);font-size:.95rem}
+@media (max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.steps{grid-template-columns:1fr}}
+
+/* contacto */
+.contact{padding-block:clamp(80px,12vw,150px) clamp(40px,6vw,70px)}
+.contact h2{font-size:clamp(2.4rem,6.5vw,5.2rem);font-weight:800;line-height:.95;max-width:16ch}
+.contact h2 em{font-style:normal;color:var(--zg)}
+.hero .wrap + .wrap{display:block}
+.contact p{color:var(--muted);margin-top:22px;max-width:46ch;font-size:1.08rem}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.copy{font:500 .9rem/1 var(--f-mono)}
+footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted);font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+
+/* experiencia */
+.exp{padding-block:clamp(70px,10vw,130px)}
+.exp .p-head .mono{color:var(--pc)}
+.areas{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.areas span{font:600 clamp(1rem,2.2vw,1.35rem)/1 var(--f-display);padding:12px 18px;border-radius:999px;border:1.5px solid var(--pc);color:var(--ink);background:color-mix(in srgb,var(--pc) 8%,transparent)}
+.areas span:nth-child(odd){background:var(--pc);color:var(--pc-ink)}
+.quote{margin-top:40px;font:400 clamp(1.25rem,2.6vw,1.8rem)/1.35 var(--f-display);letter-spacing:-.01em;max-width:36ch;padding-left:20px;border-left:3px solid var(--pc)}
+
+/* celular */
+.tap{display:none}
+@media (max-width:720px){
+  body{font-size:16px}
+  .hero{padding-block:36px 32px}
+  .hero h1{margin-top:12px}
+  .hero .lead{font-size:1rem;margin-top:20px}
+  .cta .btn{flex:1;justify-content:center}
+  .deck{max-width:420px;margin-top:8px}
+  .facts b{font-size:1.6rem}
+  .facts span{font-size:.82rem}
+  .project,.exp{padding-block:56px}
+  .p-head{padding-bottom:20px;gap:14px}
+  .p-head .pitch{font-size:1.05rem}
+  .p-meta{font-size:.85rem;gap:2px}
+  .stage{margin-top:28px}
+  .browser{border-radius:10px}
+  .browser .bar{height:30px;padding:0 10px}
+  .browser .bar i{width:8px;height:8px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px));margin-top:16px}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:none;scroll-snap-align:start;padding:10px 14px}
+  .caption{font-size:.9rem}
+  .tap{display:block;position:absolute;right:10px;bottom:10px;z-index:2;background:rgba(10,12,16,.78);color:#fff;font:500 .7rem/1 var(--f-mono);letter-spacing:.05em;padding:6px 8px;border-radius:6px;pointer-events:none}
+  .p-body{margin-top:28px;gap:24px}
+  .stack{margin-top:22px}
+  .stack span{font-size:.72rem;padding:7px 8px}
+  .areas{gap:8px;margin-top:24px}
+  .areas span{padding:9px 14px}
+  .quote{margin-top:28px}
+  .rh-card{padding:20px;border-radius:14px}
+  .week{grid-template-columns:44px repeat(5,minmax(0,1fr))}
+  .contact h2{font-size:2.3rem}
+  .links .btn{flex:1;justify-content:center}
+  .lb img{max-height:80vh}
+}
+
+
+/* tarjeta del hero */
+.pass{position:relative;border-radius:22px;padding:clamp(22px,3vw,34px);background:var(--ink);color:var(--bg);box-shadow:var(--shadow);overflow:hidden;transform:rotate(1.5deg)}
+.pass::after{content:"";position:absolute;right:-25%;bottom:-55%;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--zg) 55%,transparent),transparent 70%);pointer-events:none}
+.pass-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;opacity:.7}
+.pass .big{font:800 clamp(5rem,13vw,9.5rem)/.85 var(--f-display);letter-spacing:-.05em;margin-top:18px}
+.pass .roll{font:400 clamp(1.2rem,2.4vw,1.6rem)/1.2 var(--f-display);margin-top:8px;min-height:1.3em}
+.pass .roll span{display:inline-block;font-weight:600;color:color-mix(in srgb,var(--zg) 50%,var(--bg));transition:opacity .35s,transform .35s}
+.pass .roll span.out{opacity:0;transform:translateY(8px)}
+.langs{display:grid;gap:10px;margin-top:26px;position:relative;z-index:1}
+.langs div{display:grid;grid-template-columns:86px minmax(0,1fr) 56px;gap:10px;align-items:center;font-size:.9rem}
+.langs i{height:6px;border-radius:6px;background:color-mix(in srgb,var(--bg) 18%,transparent);position:relative;overflow:hidden}
+.langs i::after{content:"";position:absolute;inset:0;width:var(--l);border-radius:6px;background:var(--bg)}
+.langs em{font-style:normal;opacity:.75;font-size:.82rem;text-align:right}
+.js .pass .langs i::after{animation:grow 1.4s .4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{width:0}}
+
+/* selección */
+:root{--sel:#B4232F;--sel-tint:#F6ECEA}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--sel:#FF6B6B;--sel-tint:#1B0F10}}
+:root[data-theme="dark"]{--sel:#FF6B6B;--sel-tint:#1B0F10}
+.sel{padding-block:clamp(70px,10vw,130px)}
+.sel .mono{color:var(--pc)}
+.sel-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:end;border-bottom:1px solid var(--line);padding-bottom:32px}
+.sel h2{font-size:clamp(2.6rem,8vw,6.4rem);line-height:.9;font-weight:800;margin-top:12px}
+.sel .count{color:var(--pc)}
+.sel .pitch{font-size:clamp(1.1rem,1.8vw,1.35rem);line-height:1.45;margin-top:18px;max-width:42ch}
+.langs-card{border:1px solid var(--line);border-radius:16px;padding:22px;background:color-mix(in srgb,var(--surface) 70%,transparent);display:grid;gap:14px}
+.langs-card h3{margin:0 0 2px;color:var(--muted)!important}
+.lang{display:grid;grid-template-columns:1fr auto;gap:6px 10px}
+.lang b{font:600 1.15rem/1 var(--f-display)}
+.lang .lvl{font:500 .8rem/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--pc);align-self:center}
+.lang i{grid-column:1/-1;height:8px;border-radius:8px;background:var(--line);position:relative;overflow:hidden}
+.lang i::after{content:"";position:absolute;inset:0;width:var(--l);background:var(--pc);border-radius:8px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.js .langs-card.pre .lang i::after{width:0}
+.langs-card p{color:var(--muted);font-size:.9rem}
+.disc-h{margin-top:36px;color:var(--muted)!important}
+.disc{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.disc span{font:600 clamp(1rem,2.2vw,1.3rem)/1 var(--f-display);padding:12px 18px;border-radius:999px;border:1.5px solid var(--pc);background:color-mix(in srgb,var(--pc) 7%,transparent);transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.disc span:last-child{border-style:dashed;color:var(--muted)}
+.js .disc.pre span{transform:translateY(20px);opacity:0}
+.disc span:nth-child(2){transition-delay:.05s}.disc span:nth-child(3){transition-delay:.1s}.disc span:nth-child(4){transition-delay:.15s}.disc span:nth-child(5){transition-delay:.2s}.disc span:nth-child(6){transition-delay:.25s}.disc span:nth-child(7){transition-delay:.3s}.disc span:nth-child(8){transition-delay:.35s}
+.net{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px 28px;align-items:center;margin-top:40px;padding:24px 28px;border-radius:18px;background:var(--ink);color:var(--bg)}
+.net-num{font:800 clamp(2.4rem,5vw,3.6rem)/1 var(--f-display);letter-spacing:-.03em}
+.net p:not(.net-num){max-width:48ch;opacity:.85}
+.net .btn{border-color:var(--bg);color:var(--bg)}
+.net .btn:hover{background:var(--bg);color:var(--ink)}
+@media (max-width:860px){.sel-grid{grid-template-columns:1fr}.net{grid-template-columns:1fr}}
+
+/* separador hacia los proyectos */
+.divider{padding-block:clamp(60px,8vw,100px) 0}
+.divider h2{font-size:clamp(2rem,5vw,3.6rem);font-weight:800;line-height:1;margin-top:10px;max-width:18ch}
+.divider .mono{color:var(--muted)}
+.divider p:not(.mono){color:var(--muted);margin-top:14px;max-width:48ch}
+
+/* contacto */
+.ct-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:40px;align-items:start}
+.wa{display:grid;gap:8px;border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,30px);background:var(--surface)}
+.wa h3{margin:0 0 8px;color:#1A9E52}
+.wa label{font-size:.88rem;font-weight:600;margin-top:6px}
+.wa input,.wa textarea{font:400 1rem/1.4 var(--f-body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;width:100%;resize:vertical}
+.wa input:focus,.wa textarea:focus{outline:2px solid #1A9E52;outline-offset:1px;border-color:transparent}
+.wa-btn{margin-top:12px;justify-content:center;background:#1A9E52;border-color:#1A9E52;color:#fff}
+.wa-btn:hover{background:#148543}
+.wa .hint{font-size:.82rem;color:var(--muted)}
+.ct-list{display:grid;border-top:1px solid var(--line)}
+.ct-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.ct-item .mono{grid-column:1/-1;color:var(--muted)}
+.ct-item .sel-text{font:600 clamp(1rem,2vw,1.2rem)/1.3 var(--f-display);text-decoration:none;overflow-wrap:anywhere;min-width:0}
+.ct-item a.sel-text:hover{text-decoration:underline}
+.copy-btn{font:500 .8rem/1 var(--f-body);background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 12px;cursor:pointer}
+.copy-btn:hover{border-color:var(--ink)}
+@media (max-width:860px){.ct-grid{grid-template-columns:1fr}}
+@media (max-width:720px){
+  .pass{transform:none;border-radius:18px}
+  .pass .big{font-size:5.2rem}
+  .langs div{grid-template-columns:76px minmax(0,1fr) 48px}
+  .sel{padding-block:56px}
+  .disc{gap:8px}
+  .disc span{padding:9px 14px}
+  .net{padding:20px;margin-top:28px}
+  .net .btn{justify-content:center}
+  .wa-btn{width:100%}
+}
+
+
+.mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;position:relative}
+.mods span{font:600 1rem/1.2 var(--f-display);padding:18px 16px;border-radius:12px;border:1.5px dashed color-mix(in srgb,var(--pc) 60%,var(--line));background:color-mix(in srgb,var(--pc) 7%,transparent)}
+.mods .lock{grid-column:1/-1;text-align:center;color:var(--muted);font-size:.72rem;margin-top:4px}
+
+
+/* selector de idioma */
+.lang-pick{display:flex;flex:none;border:1px solid var(--line);border-radius:999px;padding:2px;gap:2px;order:3}
+.lang-pick button{font:600 .72rem/1 var(--f-mono);letter-spacing:.06em;color:var(--muted);background:transparent;border:0;border-radius:999px;padding:7px 9px;cursor:pointer}
+.lang-pick button:hover{color:var(--ink)}
+.lang-pick button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+@media (max-width:720px){
+  .top .wrap{flex-wrap:wrap;height:auto;padding-block:8px 4px;row-gap:4px}
+  .brand{order:1}
+  .lang-pick{order:2;margin-left:auto}
+  .top nav{order:3;flex:1 1 100%;margin-inline:-10px}
+}
+
+/* aparición al hacer scroll (solo para lo que arranca fuera de pantalla) */
+.js .rv.pre{opacity:0;transform:translateY(46px)}
+.rv{transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.js .browser.pre{transform:perspective(1600px) rotateX(14deg) scale(.94);opacity:.4}
+.browser{transition:transform 1.2s cubic-bezier(.2,.8,.2,1),opacity 1s}
+
+/* visor */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(6,7,10,.9);display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));opacity:0;pointer-events:none;transition:opacity .35s}
+.lb.open{opacity:1;pointer-events:auto}
+.lb img{max-width:100%;max-height:88vh;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.6);transform:scale(.96);transition:transform .35s}
+.lb.open img{transform:scale(1)}
+.lb button{position:absolute;top:max(16px,env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));background:#fff;color:#000;border:0;border-radius:999px;padding:10px 16px;font:600 .9rem var(--f-body);cursor:pointer}
+.lb p{position:absolute;bottom:max(18px,env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;color:#ddd;font-size:.9rem;padding-inline:16px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv.pre,.js .browser.pre{opacity:1;transform:none}
+  .js .reveal-title.pre{clip-path:none}
+}
+</style>
+
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><i></i>Juan Pereyra</a>
+    <div class="lang-pick" role="group" aria-label="Idioma"><button type="button" data-lang="es" lang="es">ES</button><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="pt" lang="pt">PT</button></div>
+    <nav aria-label="Secciones">
+      <a href="#zelcar" data-nav="zg">Experiencia</a>
+      <a href="#seleccion" data-nav="sel">Selección</a>
+      <a href="#rh" data-nav="rh">Zelcar RH</a>
+      <a href="#vp" data-nav="vp">Inglés VP</a>
+      <a href="#niva" data-nav="niva">NivaTecno</a>
+      <a href="#xera" data-nav="xera">Xerapedia</a>
+      <a href="#contacto" data-nav="contacto">Contacto</a>
+    </nav>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<main>
+<section class="hero" id="inicio" data-world="none">
+  <div class="wrap">
+    <div>
+      <p class="mono kicker"><b></b>Buscando puesto de Jefe de Personal / RR.HH. · Argentina · remoto</p>
+      <h1>Juan Pereyra<span>Jefe de Personal. Selecciono, ordeno y conecto equipos.</span></h1>
+      <p class="lead">Hoy lidero <strong>personal y producto en Zelcar Games</strong>, un estudio de videojuegos con un equipo remoto de más de 25 personas. <strong>Entrevisté a más de 500 candidatos</strong> de distintos países, en distintos idiomas y para perfiles muy diferentes: de artistas 3D a programadores de Unreal. Tengo una <strong>red de LinkedIn de más de 10 mil personas</strong> de distintas áreas. Y cuando a un proceso le falta una herramienta, la construyo yo.</p>
+      <div class="cta">
+        <a class="btn solid" href="#contacto">Contactarme</a>
+        <a class="btn ghost" href="#zelcar">Ver experiencia ↓</a>
+      </div>
+    </div>
+    <div class="pass" aria-label="Resumen: más de 500 entrevistas en tres idiomas">
+      <div class="pass-top"><span class="mono">Entrevistas realizadas</span><span class="mono">RR.HH. · Zelcar Games</span></div>
+      <p class="big">+500</p>
+      <p class="roll">a <span id="roll">3D Artists</span></p>
+      <div class="langs" aria-label="Idiomas">
+        <div><span>Español</span><i style="--l:100%"></i><em>Nativo</em></div>
+        <div><span>Portugués</span><i style="--l:80%"></i><em>Alto</em></div>
+        <div><span>Inglés</span><i style="--l:55%"></i><em>Medio</em></div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="facts">
+      <div><b>+500</b><span>entrevistas a candidatos de todo el mundo</span></div>
+      <div><b>+10 mil</b><span>contactos en LinkedIn, de distintas áreas</span></div>
+      <div><b>+25</b><span>personas en un equipo remoto</span></div>
+      <div><b>3</b><span>idiomas de trabajo</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCIA: ZELCAR GAMES ============ -->
+<section class="exp" id="zelcar" data-world="zg">
+  <div class="wrap">
+    <div class="p-head">
+      <div>
+        <p class="mono">Experiencia · Actualidad</p>
+        <h2 class="reveal-title">Zelcar Games</h2>
+        <p class="pitch">Jefe de Personal y de Producto en un estudio de videojuegos. Mi trabajo es que las áreas se hablen, que cada puesto tenga a la persona correcta y que los procesos fluyan.</p>
+      </div>
+      <div class="p-meta"><span><b>Rol</b> · Jefe de Personal y de Producto</span><span><b>Equipo</b> · remoto, +25 personas</span><span><b>Juegos</b> · Magic Fruit World y uno en desarrollo</span></div>
+    </div>
+
+    <div class="areas rv" aria-label="Áreas que conecto">
+      <span>Arte</span><span>Programación</span><span>Game design</span><span>QA</span><span>Marketing</span><span>Tiendas</span><span>Personas</span>
+    </div>
+
+    <div class="p-body rv">
+      <div><h3>Personas</h3><ul><li>Búsquedas de punta a punta: aviso, filtro de CVs, entrevistas y pruebas técnicas</li><li>Horarios, feriados, asistencia y desempeño de un equipo remoto</li><li>Políticas internas claras y medibles, con un sistema de puntos</li><li>Seguimiento con los líderes de cada área</li></ul></div>
+      <div><h3>Producto</h3><ul><li>Publicación de Magic Fruit World en Steam, Epic Games Store y App Store</li><li>Páginas de tienda, trailers, logros e idiomas</li><li>Tandas de QA: del reporte del tester al ticket del programador</li></ul></div>
+      <div><h3>Conectar las áreas</h3><ul><li>Un solo lugar para el diseño del próximo juego (Xerapedia)</li><li>Bot de Discord que atiende los pedidos del equipo</li><li>Procesos documentados para que no dependan de una sola persona</li></ul></div>
+    </div>
+    <p class="quote rv">Cuando un proceso se traba, primero lo entiendo con la gente que lo vive. Si hace falta una herramienta, la construyo: así nacieron Xerapedia y Zelcar RH.</p>
+  </div>
+</section>
+
+
+<!-- ============ SELECCIÓN ============ -->
+<section class="sel" id="seleccion" data-world="sel">
+  <div class="wrap">
+    <div class="sel-grid">
+      <div class="rv">
+        <p class="mono">Selección de personal</p>
+        <h2 class="reveal-title"><span class="count">+500</span> entrevistas</h2>
+        <p class="pitch">Candidatos de distintos países del mundo, entrevistados en su idioma y para disciplinas muy distintas. Sé qué preguntarle a un animador y qué a un programador de backend.</p>
+      </div>
+      <div class="langs-card">
+        <h3 class="mono">Idiomas</h3>
+        <div class="lang"><b>Español</b><span class="lvl">Nativo</span><i style="--l:100%"></i></div>
+        <div class="lang"><b>Portugués</b><span class="lvl">Alto</span><i style="--l:80%"></i></div>
+        <div class="lang"><b>Inglés</b><span class="lvl">Medio</span><i style="--l:55%"></i></div>
+        <p>Entrevisto en los tres.</p>
+      </div>
+    </div>
+    <h3 class="mono disc-h rv">Perfiles que entrevisté</h3>
+    <div class="disc">
+      <span>3D Artists</span><span>Programadores Unreal</span><span>Programadores Unity</span><span>Backend</span><span>Level Designers</span><span>Game Designers</span><span>Animadores</span><span>Y muchos más</span>
+    </div>
+    <div class="net rv">
+      <p class="net-num">+10 mil</p>
+      <p>personas en mi red de LinkedIn, de distintas áreas de trabajo. Cuando abro una búsqueda, no arranco de cero.</p>
+      <a class="btn ghost" href="https://www.linkedin.com/in/juan-ignacio-pereyra-161180220/" target="_blank" rel="noopener">Ver mi LinkedIn ↗</a>
+    </div>
+    <div class="p-body rv">
+      <div><h3>Antes de la entrevista</h3><p>Defino el perfil con el líder del área: qué tiene que saber hacer el primer mes y qué se aprende adentro.</p></div>
+      <div><h3>En la entrevista</h3><p>Conversación en el idioma del candidato, portfolio o código sobre la mesa y una prueba técnica acorde al puesto.</p></div>
+      <div><h3>Después</h3><p>Registro ordenado de cada búsqueda, devolución a los candidatos y acompañamiento en el ingreso.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ZELCAR RH ============ -->
+<section class="rh" id="rh" data-world="rh">
+  <div class="wrap">
+    <div class="rh-card rv">
+      <div>
+        <p class="mono">La herramienta que uso todos los días</p>
+        <h2>Zelcar RH</h2>
+        <p>Armé el sistema de RR.HH. del estudio para dejar de depender de planillas sueltas: horas trabajadas, cumplimiento de horario, feriados y un sistema de puntos, todo en un solo lugar. Un bot de Discord atiende los pedidos del equipo y le pide los informes a cada líder. Por tratarse de datos de personas, acá muestro solo el concepto.</p>
+        <ul><li>Horas sincronizadas por API</li><li>Cumplimiento por franja horaria</li><li>Feriados flexibles</li><li>Puntos y tarjetas</li><li>Agenda de entrevistas</li><li>Bot de Discord</li><li>Informes en PDF</li></ul>
+      </div>
+      <div class="week" id="week" aria-label="Ilustración de una grilla semanal de horas, con nombres ocultos">
+        <span></span><span class="h">Lun</span><span class="h">Mar</span><span class="h">Mié</span><span class="h">Jue</span><span class="h">Vie</span>
+        <p class="lock mono">Datos reales ocultos</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how" data-world="none">
+  <div class="wrap">
+    <h2 class="rv">Cómo trabajo con equipos</h2>
+    <div class="steps rv">
+      <div><b>Entiendo el puesto</b><p>Hablo con el líder del área y con quien hace el trabajo antes de escribir un aviso o cambiar un proceso.</p></div>
+      <div><b>Elijo bien</b><p>Entrevistas en el idioma del candidato y pruebas técnicas acordes al perfil, para que el ingreso salga bien.</p></div>
+      <div><b>Ordeno y acompaño</b><p>Reglas claras de horarios, feriados y desempeño, con devoluciones concretas y a tiempo.</p></div>
+      <div><b>Automatizo lo repetitivo</b><p>Si una tarea de RR.HH. se repite, le armo una herramienta. Así el tiempo va a las personas.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="divider" data-world="none">
+  <div class="wrap rv">
+    <p class="mono">Además</p>
+    <h2>También desarrollo sistemas a medida</h2>
+    <p>Otros procesos que convertí en herramientas, para clientes y para el estudio.</p>
+  </div>
+</section>
+
+<!-- ============ INGLÉS PARTICULAR VP ============ -->
+<section class="project" id="vp" data-world="vp">
+  <div class="wrap">
+    <div class="p-head">
+      <div>
+        <p class="mono">Plataforma de cursos · Educación</p>
+        <h2 class="reveal-title">Inglés Particular VP</h2>
+        <p class="pitch">Una academia de inglés que ahora vende, cobra, dicta y corrige sus cursos desde un solo lugar.</p>
+      </div>
+      <div class="p-meta"><span><b>Cliente</b> · profesora particular</span><span><b>Rol</b> · relevamiento, diseño y desarrollo</span><span><b>2026</b> · lista para lanzar</span></div>
+    </div>
+
+    <div class="stage rv">
+      <div class="browser">
+        <div class="bar"><i></i><i></i><i></i><span class="url" data-url>inglesparticularvp.com</span></div>
+        <span class="tap">Tocá para ampliar</span>
+        <div class="screens" data-gallery="vp">
+          <img src="img/vp-home.webp" alt="Inicio de la web de Inglés Particular VP" data-tab="Web pública" data-url="inglesparticularvp.com" data-cap="La web vende por sí sola: método propio, propuestas y un botón directo a WhatsApp.">
+          <img src="img/vp-test.webp" alt="Test de nivel de inglés" loading="lazy" data-tab="Test de nivel" data-url="inglesparticularvp.com/test-de-nivel" data-cap="Test de nivel gratuito, sin registro: 20 preguntas en 4 áreas que terminan en una recomendación de curso.">
+          <img src="img/vp-admin.webp" alt="Panel de la profesora" loading="lazy" data-tab="Panel de la profesora" data-url="inglesparticularvp.com/admin" data-cap="Panel de la profesora: primeros pasos guiados, ventas del mes, alumnos y lo que está esperando respuesta.">
+          <img src="img/vp-admin-cursos.webp" alt="Gestión de cursos" loading="lazy" data-tab="Cursos" data-url="inglesparticularvp.com/admin/cursos" data-cap="Cursos con nivel, estado, módulos y precio. Cada lección se carga con video, ejercicios y material.">
+          <img src="img/vp-sitio.webp" alt="Editor del sitio" loading="lazy" data-tab="Editar la web" data-url="inglesparticularvp.com/admin/sitio" data-cap="“Mi sitio”: la profesora cambia su video, foto y experiencia sin tocar código.">
+          <img src="img/vp-metodo.webp" alt="Página del método Feel and Speak" loading="lazy" data-tab="Método" data-url="inglesparticularvp.com/metodo" data-cap="Página del método Feel & Speak, escrita con la voz de la academia.">
+        </div>
+      </div>
+      <div class="phone"><div class="scr" data-phone="vp"><img src="img/vp-mobile.webp" alt="Web en el celular"><img src="img/vp-mobile-test.webp" alt="Test en el celular" loading="lazy"></div></div>
+      <div class="tabs" role="tablist" aria-label="Pantallas de Inglés Particular VP"></div>
+      <p class="caption" aria-live="polite"></p>
+    </div>
+
+    <div class="p-body rv">
+      <div><h3>El punto de partida</h3><p>Las clases se coordinaban por WhatsApp, los pagos por transferencia y el material vivía en carpetas sueltas. Armamos el sistema a partir de un relevamiento de 30 preguntas con la profesora.</p></div>
+      <div><h3>Qué construí</h3><ul><li>Checkout con Mercado Pago y acceso automático al curso</li><li>Aula con progreso, entregas corregidas y certificados verificables</li><li>Cupones, consultas y pagos en un panel simple</li><li>Centro de ayuda con tutoriales dentro del panel</li></ul></div>
+      <div><h3>Cómo se probó</h3><ul><li>Pruebas de punta a punta con Playwright: compra, alta, cursada</li><li>Pensado para celulares con conexión pobre (Server Components)</li><li>Cuentas con email y Google</li></ul></div>
+    </div>
+    <div class="stack"><span>Next.js 16</span><span>React 19</span><span>TypeScript</span><span>Tailwind 4</span><span>Prisma</span><span>PostgreSQL</span><span>Auth.js</span><span>Mercado Pago</span><span>Playwright</span></div>
+  </div>
+</section>
+
+<!-- ============ NIVATECNO ============ -->
+<section class="project" id="niva" data-world="niva">
+  <div class="wrap">
+    <div class="p-head">
+      <div>
+        <p class="mono">Gestión comercial · Retail</p>
+        <h2 class="reveal-title">NivaTecno</h2>
+        <p class="pitch">El sistema del local: cada iPhone por IMEI, cada venta en pesos o dólares y dónde quedó la plata.</p>
+      </div>
+      <div class="p-meta"><span><b>Cliente</b> · local de compra-venta de iPhones</span><span><b>Rol</b> · desarrollo completo y nube</span><span><b>2026</b> · online en Google Cloud</span></div>
+    </div>
+
+    <div class="stage rv">
+      <div class="browser">
+        <div class="bar"><i></i><i></i><i></i><span class="url" data-url>nivatecno · panel</span></div>
+        <span class="tap">Tocá para ampliar</span>
+        <div class="screens" data-gallery="niva">
+          <img src="img/niva-dashboard.webp" alt="Inicio del sistema NivaTecno" data-tab="Inicio" data-url="nivatecno · inicio" data-cap="El día del local de un vistazo, con accesos directos a lo que más se usa y el dólar blue en vivo arriba.">
+          <img src="img/niva-reportes.webp" alt="Reportes" loading="lazy" data-tab="Reportes" data-url="nivatecno · reportes" data-cap="Reportes: vendido en pesos y en dólares, ganancia bruta y neta, comisiones y el ranking de vendedores.">
+          <img src="img/niva-equipos.webp" alt="Stock de iPhones" loading="lazy" data-tab="Stock por IMEI" data-url="nivatecno · equipos" data-cap="Cada equipo con IMEI, condición, batería y precio. Nada se borra: lo vendido queda en el historial.">
+          <img src="img/niva-nueva-venta.webp" alt="Registrar una venta" loading="lazy" data-tab="Vender" data-url="nivatecno · vender" data-cap="Registrar una venta en segundos: producto, vendedor, moneda, método de pago y a qué billetera entra.">
+          <img src="img/niva-billeteras.webp" alt="Billeteras" loading="lazy" data-tab="Billeteras" data-url="nivatecno · billeteras" data-cap="Billeteras: Mercado Pago, Binance, efectivo. Cada venta acredita sola en la cuenta que corresponde.">
+          <img src="img/niva-servicio-tecnico.webp" alt="Servicio técnico" loading="lazy" data-tab="Servicio técnico" data-url="nivatecno · servicio-tecnico" data-cap="Reparaciones con técnico, presupuesto, seña y estado. Al cobrar, queda registrada como venta.">
+          <img src="img/niva-historial.webp" alt="Historial" loading="lazy" data-tab="Historial" data-url="nivatecno · historial" data-cap="Todo lo que pasó, filtrable por fecha, vendedor, moneda y billetera.">
+        </div>
+      </div>
+      <div class="phone"><div class="scr" data-phone="niva"><img src="img/niva-mobile.webp" alt="NivaTecno en el celular"></div></div>
+      <div class="tabs" role="tablist" aria-label="Pantallas de NivaTecno"></div>
+      <p class="caption" aria-live="polite"></p>
+    </div>
+
+    <div class="p-body rv">
+      <div><h3>El punto de partida</h3><p>Un local que compra, vende, permuta y repara iPhones, con dos monedas y varias billeteras. Las cuentas se hacían en planillas y en la cabeza del dueño. Los pedidos llegaban por audio de WhatsApp.</p></div>
+      <div><h3>Qué construí</h3><ul><li>Stock de equipos y accesorios, ventas y canjes de usados</li><li>Cotizador de usados, presupuestos y servicio técnico</li><li>Billeteras, cuentas a pagar y recordatorios</li><li>Roles: dueño ve todo, vendedor solo lo suyo</li></ul></div>
+      <div><h3>Dónde corre</h3><ul><li>Online en Google Cloud Run con Firestore, región São Paulo</li><li>Versión portable (.exe) para la PC del local, sin instalar nada</li><li>Migración de los datos locales a la nube con un script propio</li></ul></div>
+    </div>
+    <div class="stack"><span>Node.js</span><span>Express</span><span>JavaScript</span><span>Firestore</span><span>Google Cloud Run</span><span>Docker</span><span>HTML/CSS</span></div>
+  </div>
+</section>
+
+<!-- ============ XERAPEDIA (solo mención) ============ -->
+<section class="rh" id="xera" data-world="xera">
+  <div class="wrap">
+    <div class="rh-card rv">
+      <div>
+        <p class="mono">Herramienta interna · Videojuegos</p>
+        <h2>Xerapedia</h2>
+        <p>El documento de diseño de un videojuego en desarrollo, convertido en una app que todo el equipo consulta y edita: criaturas, mundo, personajes, modelos 3D y seguimiento de bugs. Incluye un asistente con IA que responde citando las fichas del juego. Como el juego todavía no salió, acá no muestro pantallas.</p>
+        <ul><li>Next.js</li><li>PostgreSQL</li><li>Asistente IA con fuentes</li><li>Sistema de bugs con roles</li><li>Firebase</li></ul>
+      </div>
+      <div class="mods" aria-label="Módulos de la herramienta">
+        <span>Enciclopedia</span><span>Mapa del mundo</span><span>Personajes</span><span>Modelos 3D</span><span>Bugs y tickets</span><span>Asistente IA</span>
+        <p class="lock mono">Contenido confidencial</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+<section class="contact" id="contacto" data-world="contacto">
+  <div class="wrap">
+    <h2 class="rv">¿Buscás a alguien que ordene y conecte a tu equipo? <em>Hablemos.</em></h2>
+    <p class="rv">Busco sumarme a una empresa como Jefe de Personal o en un puesto de RR.HH. También tomo proyectos de sistemas a medida.</p>
+    <div class="ct-grid rv">
+      <form class="wa" id="waForm" autocomplete="on">
+        <h3 class="mono">Mandame un WhatsApp</h3>
+        <label for="waName">Tu nombre y empresa</label>
+        <input id="waName" name="name" type="text" placeholder="Ej.: Laura, de Estudio Norte">
+        <label for="waMsg">Mensaje</label>
+        <textarea id="waMsg" name="msg" rows="4">Vi tu portfolio y me gustaría hablar con vos.</textarea>
+        <a class="btn wa-btn" id="waBtn" href="https://wa.me/5493425404668" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5 0a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.2-.2-.2-.5-.4Z"/></svg><span>Enviar por WhatsApp</span></a>
+        <p class="hint">Se abre WhatsApp con tu mensaje listo. Lo enviás vos desde ahí.</p>
+      </form>
+      <div class="ct-list">
+        <div class="ct-item"><span class="mono">WhatsApp / Teléfono</span><b class="sel-text">+54 9 342 540-4668</b><button type="button" class="copy-btn" data-copy="+5493425404668">Copiar</button></div>
+        <div class="ct-item"><span class="mono">Correo</span><a class="sel-text" href="mailto:jpereyra2001work@gmail.com">jpereyra2001work@gmail.com</a><button type="button" class="copy-btn" data-copy="jpereyra2001work@gmail.com">Copiar</button></div>
+        <div class="ct-item"><span class="mono">LinkedIn · +10 mil contactos</span><a class="sel-text" href="https://www.linkedin.com/in/juan-ignacio-pereyra-161180220/" target="_blank" rel="noopener">juan-ignacio-pereyra ↗</a></div>
+        <div class="ct-item"><span class="mono">GitHub</span><a class="sel-text" href="https://github.com/jpereyrasf" target="_blank" rel="noopener">github.com/jpereyrasf ↗</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Juan Pereyra</span><span>Las capturas de NivaTecno y VP usan datos de ejemplo.</span></div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Captura ampliada"><button type="button" id="lbClose">Cerrar ✕</button><img alt="" id="lbImg"><p id="lbCap"></p></div>
+
+<script type="application/json" id="i18n">{"<a href=\"#zelcar\" data-nav=\"zg\">Experiencia<\/a> <a href=\"#seleccion\" data-nav=\"sel\">Selección<\/a> <a href=\"#rh\" data-nav=\"rh\">Zelcar RH<\/a> <a href=\"#vp\" data-nav=\"vp\">Inglés VP<\/a> <a href=\"#niva\" data-nav=\"niva\">NivaTecno<\/a> <a href=\"#xera\" data-nav=\"xera\">Xerapedia<\/a> <a href=\"#contacto\" data-nav=\"contacto\">Contacto<\/a>": {"en": "<a href=\"#zelcar\" data-nav=\"zg\">Experience<\/a> <a href=\"#seleccion\" data-nav=\"sel\">Recruiting<\/a> <a href=\"#rh\" data-nav=\"rh\">Zelcar RH<\/a> <a href=\"#vp\" data-nav=\"vp\">Inglés VP<\/a> <a href=\"#niva\" data-nav=\"niva\">NivaTecno<\/a> <a href=\"#xera\" data-nav=\"xera\">Xerapedia<\/a> <a href=\"#contacto\" data-nav=\"contacto\">Contact<\/a>", "pt": "<a href=\"#zelcar\" data-nav=\"zg\">Experiência<\/a> <a href=\"#seleccion\" data-nav=\"sel\">Seleção<\/a> <a href=\"#rh\" data-nav=\"rh\">Zelcar RH<\/a> <a href=\"#vp\" data-nav=\"vp\">Inglés VP<\/a> <a href=\"#niva\" data-nav=\"niva\">NivaTecno<\/a> <a href=\"#xera\" data-nav=\"xera\">Xerapedia<\/a> <a href=\"#contacto\" data-nav=\"contacto\">Contato<\/a>"}, "<b><\/b>Buscando puesto de Jefe de Personal / RR.HH. · Argentina · remoto": {"en": "<b><\/b>Looking for a Head of People / HR role · Argentina · remote", "pt": "<b><\/b>Buscando vaga de Gerente de Pessoas / RH · Argentina · remoto"}, "Juan Pereyra<span>Jefe de Personal. Selecciono, ordeno y conecto equipos.<\/span>": {"en": "Juan Pereyra<span>Head of People. I hire, organize and connect teams.<\/span>", "pt": "Juan Pereyra<span>Gerente de Pessoas. Seleciono, organizo e conecto equipes.<\/span>"}, "Hoy lidero <strong>personal y producto en Zelcar Games<\/strong>, un estudio de videojuegos con un equipo remoto de más de 25 personas. <strong>Entrevisté a más de 500 candidatos<\/strong> de distintos países, en distintos idiomas y para perfiles muy diferentes: de artistas 3D a programadores de Unreal. Tengo una <strong>red de LinkedIn de más de 10 mil personas<\/strong> de distintas áreas. Y cuando a un proceso le falta una herramienta, la construyo yo.": {"en": "Today I lead <strong>people and product at Zelcar Games<\/strong>, a video game studio with a remote team of more than 25 people. <strong>I have interviewed more than 500 candidates<\/strong> from different countries, in different languages and for very different roles: from 3D artists to Unreal programmers. I have a <strong>LinkedIn network of more than 10,000 people<\/strong> across many fields. And when a process is missing a tool, I build it myself.", "pt": "Hoje lidero <strong>pessoas e produto na Zelcar Games<\/strong>, um estúdio de videogames com uma equipe remota de mais de 25 pessoas. <strong>Entrevistei mais de 500 candidatos<\/strong> de diferentes países, em diferentes idiomas e para perfis muito distintos: de artistas 3D a programadores de Unreal. Tenho uma <strong>rede no LinkedIn de mais de 10 mil pessoas<\/strong> de diversas áreas. E quando falta uma ferramenta a um processo, eu mesmo a construo."}, "<a class=\"btn solid\" href=\"#contacto\">Contactarme<\/a> <a class=\"btn ghost\" href=\"#zelcar\">Ver experiencia ↓<\/a>": {"en": "<a class=\"btn solid\" href=\"#contacto\">Contact me<\/a> <a class=\"btn ghost\" href=\"#zelcar\">See experience ↓<\/a>", "pt": "<a class=\"btn solid\" href=\"#contacto\">Fale comigo<\/a> <a class=\"btn ghost\" href=\"#zelcar\">Ver experiência ↓<\/a>"}, "<span class=\"mono\">Entrevistas realizadas<\/span><span class=\"mono\">RR.HH. · Zelcar Games<\/span>": {"en": "<span class=\"mono\">Interviews conducted<\/span><span class=\"mono\">HR · Zelcar Games<\/span>", "pt": "<span class=\"mono\">Entrevistas realizadas<\/span><span class=\"mono\">RH · Zelcar Games<\/span>"}, "a <span id=\"roll\">3D Artists<\/span>": {"en": "with <span id=\"roll\">3D Artists<\/span>", "pt": "com <span id=\"roll\">3D Artists<\/span>"}, "<span>Español<\/span><i style=\"--l:100%\"><\/i><em>Nativo<\/em>": {"en": "<span>Spanish<\/span><i style=\"--l:100%\"><\/i><em>Native<\/em>", "pt": "<span>Espanhol<\/span><i style=\"--l:100%\"><\/i><em>Nativo<\/em>"}, "<span>Portugués<\/span><i style=\"--l:80%\"><\/i><em>Alto<\/em>": {"en": "<span>Portuguese<\/span><i style=\"--l:80%\"><\/i><em>Advanced<\/em>", "pt": "<span>Português<\/span><i style=\"--l:80%\"><\/i><em>Avançado<\/em>"}, "<span>Inglés<\/span><i style=\"--l:55%\"><\/i><em>Medio<\/em>": {"en": "<span>English<\/span><i style=\"--l:55%\"><\/i><em>Intermediate<\/em>", "pt": "<span>Inglês<\/span><i style=\"--l:55%\"><\/i><em>Intermediário<\/em>"}, "<b>+500<\/b><span>entrevistas a candidatos de todo el mundo<\/span>": {"en": "<b>+500<\/b><span>interviews with candidates from around the world<\/span>", "pt": "<b>+500<\/b><span>entrevistas com candidatos do mundo todo<\/span>"}, "<b>+10 mil<\/b><span>contactos en LinkedIn, de distintas áreas<\/span>": {"en": "<b>+10K<\/b><span>LinkedIn connections across many fields<\/span>", "pt": "<b>+10 mil<\/b><span>contatos no LinkedIn, de diversas áreas<\/span>"}, "<b>+25<\/b><span>personas en un equipo remoto<\/span>": {"en": "<b>+25<\/b><span>people on a remote team<\/span>", "pt": "<b>+25<\/b><span>pessoas em uma equipe remota<\/span>"}, "<b>3<\/b><span>idiomas de trabajo<\/span>": {"en": "<b>3<\/b><span>working languages<\/span>", "pt": "<b>3<\/b><span>idiomas de trabalho<\/span>"}, "Experiencia · Actualidad": {"en": "Experience · Present", "pt": "Experiência · Atual"}, "Jefe de Personal y de Producto en un estudio de videojuegos. Mi trabajo es que las áreas se hablen, que cada puesto tenga a la persona correcta y que los procesos fluyan.": {"en": "Head of People and Product at a video game studio. My job is to get teams talking to each other, put the right person in every role and keep processes flowing.", "pt": "Gerente de Pessoas e Produto em um estúdio de videogames. Meu trabalho é fazer as áreas conversarem, colocar a pessoa certa em cada vaga e manter os processos fluindo."}, "<span><b>Rol<\/b> · Jefe de Personal y de Producto<\/span><span><b>Equipo<\/b> · remoto, +25 personas<\/span><span><b>Juegos<\/b> · Magic Fruit World y uno en desarrollo<\/span>": {"en": "<span><b>Role<\/b> · Head of People and Product<\/span><span><b>Team<\/b> · remote, 25+ people<\/span><span><b>Games<\/b> · Magic Fruit World and one in development<\/span>", "pt": "<span><b>Cargo<\/b> · Gerente de Pessoas e Produto<\/span><span><b>Equipe<\/b> · remota, +25 pessoas<\/span><span><b>Jogos<\/b> · Magic Fruit World e um em desenvolvimento<\/span>"}, "<span>Arte<\/span><span>Programación<\/span><span>Game design<\/span><span>QA<\/span><span>Marketing<\/span><span>Tiendas<\/span><span>Personas<\/span>": {"en": "<span>Art<\/span><span>Programming<\/span><span>Game design<\/span><span>QA<\/span><span>Marketing<\/span><span>Stores<\/span><span>People<\/span>", "pt": "<span>Arte<\/span><span>Programação<\/span><span>Game design<\/span><span>QA<\/span><span>Marketing<\/span><span>Lojas<\/span><span>Pessoas<\/span>"}, "Personas": {"en": "People", "pt": "Pessoas"}, "Búsquedas de punta a punta: aviso, filtro de CVs, entrevistas y pruebas técnicas": {"en": "End-to-end hiring: job post, CV screening, interviews and technical tests", "pt": "Processos seletivos completos: anúncio, triagem de currículos, entrevistas e testes técnicos"}, "Horarios, feriados, asistencia y desempeño de un equipo remoto": {"en": "Schedules, holidays, attendance and performance of a remote team", "pt": "Horários, feriados, frequência e desempenho de uma equipe remota"}, "Políticas internas claras y medibles, con un sistema de puntos": {"en": "Clear, measurable internal policies, with a points system", "pt": "Políticas internas claras e mensuráveis, com um sistema de pontos"}, "Seguimiento con los líderes de cada área": {"en": "Regular follow-up with every team lead", "pt": "Acompanhamento com os líderes de cada área"}, "Producto": {"en": "Product", "pt": "Produto"}, "Publicación de Magic Fruit World en Steam, Epic Games Store y App Store": {"en": "Launch of Magic Fruit World on Steam, Epic Games Store and the App Store", "pt": "Lançamento de Magic Fruit World na Steam, Epic Games Store e App Store"}, "Páginas de tienda, trailers, logros e idiomas": {"en": "Store pages, trailers, achievements and localization", "pt": "Páginas de loja, trailers, conquistas e idiomas"}, "Tandas de QA: del reporte del tester al ticket del programador": {"en": "QA rounds: from the tester's report to the programmer's ticket", "pt": "Rodadas de QA: do relato do tester ao ticket do programador"}, "Conectar las áreas": {"en": "Connecting teams", "pt": "Conectar as áreas"}, "Un solo lugar para el diseño del próximo juego (Xerapedia)": {"en": "One place for the next game's design (Xerapedia)", "pt": "Um só lugar para o design do próximo jogo (Xerapedia)"}, "Bot de Discord que atiende los pedidos del equipo": {"en": "A Discord bot that handles the team's requests", "pt": "Bot do Discord que atende os pedidos da equipe"}, "Procesos documentados para que no dependan de una sola persona": {"en": "Documented processes that don't depend on a single person", "pt": "Processos documentados para não dependerem de uma só pessoa"}, "Cuando un proceso se traba, primero lo entiendo con la gente que lo vive. Si hace falta una herramienta, la construyo: así nacieron Xerapedia y Zelcar RH.": {"en": "When a process gets stuck, I first understand it with the people who live it. If a tool is needed, I build it. That is how Xerapedia and Zelcar RH were born.", "pt": "Quando um processo trava, primeiro eu o entendo com as pessoas que o vivem. Se for preciso uma ferramenta, eu a construo. Assim nasceram a Xerapedia e o Zelcar RH."}, "Selección de personal": {"en": "Recruiting", "pt": "Recrutamento e seleção"}, "<span class=\"count\">+500<\/span> entrevistas": {"en": "<span class=\"count\">+500<\/span> interviews", "pt": "<span class=\"count\">+500<\/span> entrevistas"}, "Candidatos de distintos países del mundo, entrevistados en su idioma y para disciplinas muy distintas. Sé qué preguntarle a un animador y qué a un programador de backend.": {"en": "Candidates from countries all over the world, interviewed in their own language and for very different disciplines. I know what to ask an animator and what to ask a backend developer.", "pt": "Candidatos de vários países do mundo, entrevistados no seu idioma e para disciplinas muito diferentes. Sei o que perguntar a um animador e o que perguntar a um programador backend."}, "Idiomas": {"en": "Languages", "pt": "Idiomas"}, "<b>Español<\/b><span class=\"lvl\">Nativo<\/span><i style=\"--l:100%\"><\/i>": {"en": "<b>Spanish<\/b><span class=\"lvl\">Native<\/span><i style=\"--l:100%\"><\/i>", "pt": "<b>Espanhol<\/b><span class=\"lvl\">Nativo<\/span><i style=\"--l:100%\"><\/i>"}, "<b>Portugués<\/b><span class=\"lvl\">Alto<\/span><i style=\"--l:80%\"><\/i>": {"en": "<b>Portuguese<\/b><span class=\"lvl\">Advanced<\/span><i style=\"--l:80%\"><\/i>", "pt": "<b>Português<\/b><span class=\"lvl\">Avançado<\/span><i style=\"--l:80%\"><\/i>"}, "<b>Inglés<\/b><span class=\"lvl\">Medio<\/span><i style=\"--l:55%\"><\/i>": {"en": "<b>English<\/b><span class=\"lvl\">Intermediate<\/span><i style=\"--l:55%\"><\/i>", "pt": "<b>Inglês<\/b><span class=\"lvl\">Intermediário<\/span><i style=\"--l:55%\"><\/i>"}, "Entrevisto en los tres.": {"en": "I interview in all three.", "pt": "Entrevisto nos três."}, "Perfiles que entrevisté": {"en": "Roles I have interviewed for", "pt": "Perfis que entrevistei"}, "<span>3D Artists<\/span><span>Programadores Unreal<\/span><span>Programadores Unity<\/span><span>Backend<\/span><span>Level Designers<\/span><span>Game Designers<\/span><span>Animadores<\/span><span>Y muchos más<\/span>": {"en": "<span>3D Artists<\/span><span>Unreal Programmers<\/span><span>Unity Programmers<\/span><span>Backend<\/span><span>Level Designers<\/span><span>Game Designers<\/span><span>Animators<\/span><span>And many more<\/span>", "pt": "<span>3D Artists<\/span><span>Programadores Unreal<\/span><span>Programadores Unity<\/span><span>Backend<\/span><span>Level Designers<\/span><span>Game Designers<\/span><span>Animadores<\/span><span>E muitos mais<\/span>"}, "+10 mil": {"en": "+10K", "pt": "+10 mil"}, "personas en mi red de LinkedIn, de distintas áreas de trabajo. Cuando abro una búsqueda, no arranco de cero.": {"en": "people in my LinkedIn network, across many fields. When I open a search, I don't start from scratch.", "pt": "pessoas na minha rede do LinkedIn, de diversas áreas. Quando abro uma vaga, não começo do zero."}, "Ver mi LinkedIn ↗": {"en": "See my LinkedIn ↗", "pt": "Ver meu LinkedIn ↗"}, "Antes de la entrevista": {"en": "Before the interview", "pt": "Antes da entrevista"}, "Defino el perfil con el líder del área: qué tiene que saber hacer el primer mes y qué se aprende adentro.": {"en": "I define the profile with the team lead: what the person must be able to do in the first month and what can be learned on the job.", "pt": "Defino o perfil com o líder da área: o que a pessoa precisa saber fazer no primeiro mês e o que se aprende dentro da empresa."}, "En la entrevista": {"en": "During the interview", "pt": "Na entrevista"}, "Conversación en el idioma del candidato, portfolio o código sobre la mesa y una prueba técnica acorde al puesto.": {"en": "A conversation in the candidate's language, their portfolio or code on the table, and a technical test that fits the role.", "pt": "Uma conversa no idioma do candidato, portfólio ou código na mesa e um teste técnico adequado à vaga."}, "Después": {"en": "Afterwards", "pt": "Depois"}, "Registro ordenado de cada búsqueda, devolución a los candidatos y acompañamiento en el ingreso.": {"en": "An organized record of every search, feedback to candidates and support during onboarding.", "pt": "Registro organizado de cada processo, retorno aos candidatos e acompanhamento na integração."}, "La herramienta que uso todos los días": {"en": "The tool I use every day", "pt": "A ferramenta que uso todos os dias"}, "Armé el sistema de RR.HH. del estudio para dejar de depender de planillas sueltas: horas trabajadas, cumplimiento de horario, feriados y un sistema de puntos, todo en un solo lugar. Un bot de Discord atiende los pedidos del equipo y le pide los informes a cada líder. Por tratarse de datos de personas, acá muestro solo el concepto.": {"en": "I built the studio's HR system so we no longer depend on scattered spreadsheets: hours worked, schedule compliance, holidays and a points system, all in one place. A Discord bot handles the team's requests and asks each lead for their reports. Since it holds personal data, I only show the concept here.", "pt": "Criei o sistema de RH do estúdio para deixar de depender de planilhas soltas: horas trabalhadas, cumprimento de horário, feriados e um sistema de pontos, tudo em um só lugar. Um bot do Discord atende os pedidos da equipe e solicita os relatórios a cada líder. Por se tratar de dados pessoais, aqui mostro apenas o conceito."}, "Horas sincronizadas por API": {"en": "Hours synced via API", "pt": "Horas sincronizadas por API"}, "Cumplimiento por franja horaria": {"en": "Compliance by time slot", "pt": "Cumprimento por faixa horária"}, "Feriados flexibles": {"en": "Flexible holidays", "pt": "Feriados flexíveis"}, "Puntos y tarjetas": {"en": "Points and cards", "pt": "Pontos e cartões"}, "Agenda de entrevistas": {"en": "Interview scheduling", "pt": "Agenda de entrevistas"}, "Bot de Discord": {"en": "Discord bot", "pt": "Bot do Discord"}, "Informes en PDF": {"en": "PDF reports", "pt": "Relatórios em PDF"}, "Lun": {"en": "Mon", "pt": "Seg"}, "Mar": {"en": "Tue", "pt": "Ter"}, "Mié": {"en": "Wed", "pt": "Qua"}, "Jue": {"en": "Thu", "pt": "Qui"}, "Vie": {"en": "Fri", "pt": "Sex"}, "Datos reales ocultos": {"en": "Real data hidden", "pt": "Dados reais ocultos"}, "Cómo trabajo con equipos": {"en": "How I work with teams", "pt": "Como trabalho com equipes"}, "Entiendo el puesto": {"en": "I understand the role", "pt": "Entendo a vaga"}, "Hablo con el líder del área y con quien hace el trabajo antes de escribir un aviso o cambiar un proceso.": {"en": "I talk with the team lead and with whoever does the work before writing a job post or changing a process.", "pt": "Converso com o líder da área e com quem faz o trabalho antes de escrever um anúncio ou mudar um processo."}, "Elijo bien": {"en": "I hire well", "pt": "Escolho bem"}, "Entrevistas en el idioma del candidato y pruebas técnicas acordes al perfil, para que el ingreso salga bien.": {"en": "Interviews in the candidate's language and technical tests that fit the profile, so onboarding goes well.", "pt": "Entrevistas no idioma do candidato e testes técnicos adequados ao perfil, para que a contratação dê certo."}, "Ordeno y acompaño": {"en": "I organize and support", "pt": "Organizo e acompanho"}, "Reglas claras de horarios, feriados y desempeño, con devoluciones concretas y a tiempo.": {"en": "Clear rules for schedules, holidays and performance, with concrete and timely feedback.", "pt": "Regras claras de horários, feriados e desempenho, com feedbacks concretos e no tempo certo."}, "Automatizo lo repetitivo": {"en": "I automate the repetitive", "pt": "Automatizo o repetitivo"}, "Si una tarea de RR.HH. se repite, le armo una herramienta. Así el tiempo va a las personas.": {"en": "If an HR task keeps repeating, I build a tool for it. That way the time goes to people.", "pt": "Se uma tarefa de RH se repete, crio uma ferramenta para ela. Assim o tempo vai para as pessoas."}, "Además": {"en": "Also", "pt": "Além disso"}, "También desarrollo sistemas a medida": {"en": "I also build custom software", "pt": "Também desenvolvo sistemas sob medida"}, "Otros procesos que convertí en herramientas, para clientes y para el estudio.": {"en": "Other processes I turned into tools, for clients and for the studio.", "pt": "Outros processos que transformei em ferramentas, para clientes e para o estúdio."}, "Plataforma de cursos · Educación": {"en": "Course platform · Education", "pt": "Plataforma de cursos · Educação"}, "Una academia de inglés que ahora vende, cobra, dicta y corrige sus cursos desde un solo lugar.": {"en": "An English academy that now sells, charges for, teaches and grades its courses from a single place.", "pt": "Uma escola de inglês que agora vende, cobra, ministra e corrige seus cursos em um só lugar."}, "<span><b>Cliente<\/b> · profesora particular<\/span><span><b>Rol<\/b> · relevamiento, diseño y desarrollo<\/span><span><b>2026<\/b> · lista para lanzar<\/span>": {"en": "<span><b>Client<\/b> · private English teacher<\/span><span><b>Role<\/b> · discovery, design and development<\/span><span><b>2026<\/b> · ready to launch<\/span>", "pt": "<span><b>Cliente<\/b> · professora particular<\/span><span><b>Função<\/b> · levantamento, design e desenvolvimento<\/span><span><b>2026<\/b> · pronta para lançar<\/span>"}, "Tocá para ampliar": {"en": "Tap to enlarge", "pt": "Toque para ampliar"}, "Web pública": {"en": "Public site", "pt": "Site público"}, "Test de nivel": {"en": "Level test", "pt": "Teste de nível"}, "Panel de la profesora": {"en": "Teacher dashboard", "pt": "Painel da professora"}, "Cursos": {"en": "Courses", "pt": "Cursos"}, "Editar la web": {"en": "Edit the site", "pt": "Editar o site"}, "Método": {"en": "Method", "pt": "Método"}, "La web vende por sí sola: método propio, propuestas y un botón directo a WhatsApp.": {"en": "The site sells on its own: its own method, course offers and a direct WhatsApp button.", "pt": "O site vende sozinho: método próprio, propostas e um botão direto para o WhatsApp."}, "Test de nivel gratuito, sin registro: 20 preguntas en 4 áreas que terminan en una recomendación de curso.": {"en": "Free level test, no sign-up: 20 questions across 4 areas that end in a course recommendation.", "pt": "Teste de nível gratuito, sem cadastro: 20 perguntas em 4 áreas que terminam em uma recomendação de curso."}, "Panel de la profesora: primeros pasos guiados, ventas del mes, alumnos y lo que está esperando respuesta.": {"en": "Teacher dashboard: guided first steps, monthly sales, students and what is waiting for a reply.", "pt": "Painel da professora: primeiros passos guiados, vendas do mês, alunos e o que está aguardando resposta."}, "Cursos con nivel, estado, módulos y precio. Cada lección se carga con video, ejercicios y material.": {"en": "Courses with level, status, modules and price. Each lesson holds video, exercises and materials.", "pt": "Cursos com nível, status, módulos e preço. Cada aula tem vídeo, exercícios e material."}, "“Mi sitio”: la profesora cambia su video, foto y experiencia sin tocar código.": {"en": "“My site”: the teacher updates her video, photo and background without touching code.", "pt": "“Meu site”: a professora muda seu vídeo, foto e experiência sem mexer em código."}, "Página del método Feel & Speak, escrita con la voz de la academia.": {"en": "The Feel & Speak method page, written in the academy's own voice.", "pt": "Página do método Feel & Speak, escrita com a voz da escola."}, "El punto de partida": {"en": "The starting point", "pt": "O ponto de partida"}, "Las clases se coordinaban por WhatsApp, los pagos por transferencia y el material vivía en carpetas sueltas. Armamos el sistema a partir de un relevamiento de 30 preguntas con la profesora.": {"en": "Classes were arranged over WhatsApp, payments by bank transfer and materials lived in scattered folders. We built the system from a 30-question discovery session with the teacher.", "pt": "As aulas eram combinadas pelo WhatsApp, os pagamentos por transferência e o material ficava em pastas soltas. Montamos o sistema a partir de um levantamento de 30 perguntas com a professora."}, "Qué construí": {"en": "What I built", "pt": "O que construí"}, "Checkout con Mercado Pago y acceso automático al curso": {"en": "Mercado Pago checkout with automatic course access", "pt": "Checkout com Mercado Pago e acesso automático ao curso"}, "Aula con progreso, entregas corregidas y certificados verificables": {"en": "Classroom with progress tracking, graded assignments and verifiable certificates", "pt": "Sala de aula com progresso, trabalhos corrigidos e certificados verificáveis"}, "Cupones, consultas y pagos en un panel simple": {"en": "Coupons, inquiries and payments in a simple dashboard", "pt": "Cupons, consultas e pagamentos em um painel simples"}, "Centro de ayuda con tutoriales dentro del panel": {"en": "Help center with tutorials inside the dashboard", "pt": "Central de ajuda com tutoriais dentro do painel"}, "Cómo se probó": {"en": "How it was tested", "pt": "Como foi testado"}, "Pruebas de punta a punta con Playwright: compra, alta, cursada": {"en": "End-to-end tests with Playwright: purchase, sign-up, taking a course", "pt": "Testes de ponta a ponta com Playwright: compra, cadastro, aulas"}, "Pensado para celulares con conexión pobre (Server Components)": {"en": "Built for phones on poor connections (Server Components)", "pt": "Pensado para celulares com conexão ruim (Server Components)"}, "Cuentas con email y Google": {"en": "Accounts with email and Google", "pt": "Contas com e-mail e Google"}, "Gestión comercial · Retail": {"en": "Business management · Retail", "pt": "Gestão comercial · Varejo"}, "El sistema del local: cada iPhone por IMEI, cada venta en pesos o dólares y dónde quedó la plata.": {"en": "The store's system: every iPhone by IMEI, every sale in pesos or dollars, and where the money ended up.", "pt": "O sistema da loja: cada iPhone por IMEI, cada venda em pesos ou dólares e onde o dinheiro foi parar."}, "<span><b>Cliente<\/b> · local de compra-venta de iPhones<\/span><span><b>Rol<\/b> · desarrollo completo y nube<\/span><span><b>2026<\/b> · online en Google Cloud<\/span>": {"en": "<span><b>Client<\/b> · iPhone buy-and-sell store<\/span><span><b>Role<\/b> · full development and cloud<\/span><span><b>2026<\/b> · live on Google Cloud<\/span>", "pt": "<span><b>Cliente<\/b> · loja de compra e venda de iPhones<\/span><span><b>Função<\/b> · desenvolvimento completo e nuvem<\/span><span><b>2026<\/b> · online no Google Cloud<\/span>"}, "Inicio": {"en": "Home", "pt": "Início"}, "Reportes": {"en": "Reports", "pt": "Relatórios"}, "Stock por IMEI": {"en": "Stock by IMEI", "pt": "Estoque por IMEI"}, "Vender": {"en": "Sell", "pt": "Vender"}, "Billeteras": {"en": "Wallets", "pt": "Carteiras"}, "Servicio técnico": {"en": "Repairs", "pt": "Assistência técnica"}, "Historial": {"en": "History", "pt": "Histórico"}, "El día del local de un vistazo, con accesos directos a lo que más se usa y el dólar blue en vivo arriba.": {"en": "The store's day at a glance, with shortcuts to the most used actions and the live “blue” dollar rate on top.", "pt": "O dia da loja num relance, com atalhos para o que mais se usa e a cotação do dólar “blue” ao vivo no topo."}, "Reportes: vendido en pesos y en dólares, ganancia bruta y neta, comisiones y el ranking de vendedores.": {"en": "Reports: sales in pesos and dollars, gross and net profit, commissions and the sales ranking.", "pt": "Relatórios: vendido em pesos e em dólares, lucro bruto e líquido, comissões e o ranking de vendedores."}, "Cada equipo con IMEI, condición, batería y precio. Nada se borra: lo vendido queda en el historial.": {"en": "Every device with IMEI, condition, battery and price. Nothing is deleted: sold items stay in the history.", "pt": "Cada aparelho com IMEI, condição, bateria e preço. Nada é apagado: o vendido fica no histórico."}, "Registrar una venta en segundos: producto, vendedor, moneda, método de pago y a qué billetera entra.": {"en": "Log a sale in seconds: product, seller, currency, payment method and which wallet it goes into.", "pt": "Registrar uma venda em segundos: produto, vendedor, moeda, forma de pagamento e em qual carteira entra."}, "Billeteras: Mercado Pago, Binance, efectivo. Cada venta acredita sola en la cuenta que corresponde.": {"en": "Wallets: Mercado Pago, Binance, cash. Every sale is credited automatically to the right account.", "pt": "Carteiras: Mercado Pago, Binance, dinheiro. Cada venda é creditada automaticamente na conta certa."}, "Reparaciones con técnico, presupuesto, seña y estado. Al cobrar, queda registrada como venta.": {"en": "Repairs with technician, quote, deposit and status. Once paid, it is recorded as a sale.", "pt": "Consertos com técnico, orçamento, sinal e status. Ao cobrar, fica registrado como venda."}, "Todo lo que pasó, filtrable por fecha, vendedor, moneda y billetera.": {"en": "Everything that happened, filterable by date, seller, currency and wallet.", "pt": "Tudo o que aconteceu, filtrável por data, vendedor, moeda e carteira."}, "Un local que compra, vende, permuta y repara iPhones, con dos monedas y varias billeteras. Las cuentas se hacían en planillas y en la cabeza del dueño. Los pedidos llegaban por audio de WhatsApp.": {"en": "A store that buys, sells, trades in and repairs iPhones, with two currencies and several wallets. The accounts lived in spreadsheets and in the owner's head. Requests came in as WhatsApp voice notes.", "pt": "Uma loja que compra, vende, troca e conserta iPhones, com duas moedas e várias carteiras. As contas eram feitas em planilhas e na cabeça do dono. Os pedidos chegavam por áudio de WhatsApp."}, "Stock de equipos y accesorios, ventas y canjes de usados": {"en": "Device and accessory stock, sales and used-phone trade-ins", "pt": "Estoque de aparelhos e acessórios, vendas e trocas de usados"}, "Cotizador de usados, presupuestos y servicio técnico": {"en": "Used-phone pricing, quotes and repairs", "pt": "Avaliação de usados, orçamentos e assistência técnica"}, "Billeteras, cuentas a pagar y recordatorios": {"en": "Wallets, accounts payable and reminders", "pt": "Carteiras, contas a pagar e lembretes"}, "Roles: dueño ve todo, vendedor solo lo suyo": {"en": "Roles: the owner sees everything, sellers only their own", "pt": "Perfis: o dono vê tudo, o vendedor só o seu"}, "Dónde corre": {"en": "Where it runs", "pt": "Onde roda"}, "Online en Google Cloud Run con Firestore, región São Paulo": {"en": "Live on Google Cloud Run with Firestore, São Paulo region", "pt": "Online no Google Cloud Run com Firestore, região São Paulo"}, "Versión portable (.exe) para la PC del local, sin instalar nada": {"en": "Portable version (.exe) for the store's PC, no installation needed", "pt": "Versão portátil (.exe) para o PC da loja, sem instalar nada"}, "Migración de los datos locales a la nube con un script propio": {"en": "Migration of local data to the cloud with a custom script", "pt": "Migração dos dados locais para a nuvem com um script próprio"}, "Herramienta interna · Videojuegos": {"en": "Internal tool · Video games", "pt": "Ferramenta interna · Videogames"}, "El documento de diseño de un videojuego en desarrollo, convertido en una app que todo el equipo consulta y edita: criaturas, mundo, personajes, modelos 3D y seguimiento de bugs. Incluye un asistente con IA que responde citando las fichas del juego. Como el juego todavía no salió, acá no muestro pantallas.": {"en": "The design document of a game in development, turned into an app the whole team reads and edits: creatures, world, characters, 3D models and bug tracking. It includes an AI assistant that answers by citing the game's records. Since the game is not out yet, I don't show screens here.", "pt": "O documento de design de um jogo em desenvolvimento, transformado em um app que toda a equipe consulta e edita: criaturas, mundo, personagens, modelos 3D e acompanhamento de bugs. Inclui um assistente com IA que responde citando as fichas do jogo. Como o jogo ainda não foi lançado, aqui não mostro telas."}, "Asistente IA con fuentes": {"en": "AI assistant with sources", "pt": "Assistente de IA com fontes"}, "Sistema de bugs con roles": {"en": "Bug tracker with roles", "pt": "Sistema de bugs com perfis"}, "Enciclopedia": {"en": "Encyclopedia", "pt": "Enciclopédia"}, "Mapa del mundo": {"en": "World map", "pt": "Mapa do mundo"}, "Personajes": {"en": "Characters", "pt": "Personagens"}, "Modelos 3D": {"en": "3D models", "pt": "Modelos 3D"}, "Bugs y tickets": {"en": "Bugs and tickets", "pt": "Bugs e tickets"}, "Asistente IA": {"en": "AI assistant", "pt": "Assistente de IA"}, "Contenido confidencial": {"en": "Confidential content", "pt": "Conteúdo confidencial"}, "¿Buscás a alguien que ordene y conecte a tu equipo? <em>Hablemos.<\/em>": {"en": "Looking for someone to organize and connect your team? <em>Let's talk.<\/em>", "pt": "Procurando alguém para organizar e conectar sua equipe? <em>Vamos conversar.<\/em>"}, "Busco sumarme a una empresa como Jefe de Personal o en un puesto de RR.HH. También tomo proyectos de sistemas a medida.": {"en": "I'm looking to join a company as Head of People or in an HR role. I also take on custom software projects.", "pt": "Busco entrar em uma empresa como Gerente de Pessoas ou em uma vaga de RH. Também aceito projetos de sistemas sob medida."}, "Mandame un WhatsApp": {"en": "Send me a WhatsApp", "pt": "Me mande um WhatsApp"}, "Tu nombre y empresa": {"en": "Your name and company", "pt": "Seu nome e empresa"}, "Mensaje": {"en": "Message", "pt": "Mensagem"}, "Enviar por WhatsApp": {"en": "Send via WhatsApp", "pt": "Enviar pelo WhatsApp"}, "Se abre WhatsApp con tu mensaje listo. Lo enviás vos desde ahí.": {"en": "WhatsApp opens with your message ready. You send it from there.", "pt": "O WhatsApp abre com sua mensagem pronta. Você envia de lá."}, "WhatsApp / Teléfono": {"en": "WhatsApp / Phone", "pt": "WhatsApp / Telefone"}, "Copiar": {"en": "Copy", "pt": "Copiar"}, "Correo": {"en": "Email", "pt": "E-mail"}, "<span class=\"mono\">LinkedIn · +10 mil contactos<\/span><a class=\"sel-text\" href=\"https://www.linkedin.com/in/juan-ignacio-pereyra-161180220/\" target=\"_blank\" rel=\"noopener\">juan-ignacio-pereyra ↗<\/a>": {"en": "<span class=\"mono\">LinkedIn · 10K+ connections<\/span><a class=\"sel-text\" href=\"https://www.linkedin.com/in/juan-ignacio-pereyra-161180220/\" target=\"_blank\" rel=\"noopener\">juan-ignacio-pereyra ↗<\/a>", "pt": "<span class=\"mono\">LinkedIn · +10 mil contatos<\/span><a class=\"sel-text\" href=\"https://www.linkedin.com/in/juan-ignacio-pereyra-161180220/\" target=\"_blank\" rel=\"noopener\">juan-ignacio-pereyra ↗<\/a>"}, "<span>© 2026 Juan Pereyra<\/span><span>Las capturas de NivaTecno y VP usan datos de ejemplo.<\/span>": {"en": "<span>© 2026 Juan Pereyra<\/span><span>NivaTecno and VP screenshots use sample data.<\/span>", "pt": "<span>© 2026 Juan Pereyra<\/span><span>As capturas da NivaTecno e da VP usam dados de exemplo.<\/span>"}, "Cerrar ✕": {"en": "Close ✕", "pt": "Fechar ✕"}, "Inicio de la web de Inglés Particular VP": {"en": "Inglés Particular VP home page", "pt": "Página inicial do Inglés Particular VP"}, "Test de nivel de inglés": {"en": "English level test", "pt": "Teste de nível de inglês"}, "Gestión de cursos": {"en": "Course management", "pt": "Gestão de cursos"}, "Editor del sitio": {"en": "Site editor", "pt": "Editor do site"}, "Página del método Feel and Speak": {"en": "Feel and Speak method page", "pt": "Página do método Feel and Speak"}, "Web en el celular": {"en": "Site on a phone", "pt": "Site no celular"}, "Test en el celular": {"en": "Test on a phone", "pt": "Teste no celular"}, "Inicio del sistema NivaTecno": {"en": "NivaTecno home screen", "pt": "Tela inicial do NivaTecno"}, "Stock de iPhones": {"en": "iPhone stock", "pt": "Estoque de iPhones"}, "Registrar una venta": {"en": "Log a sale", "pt": "Registrar uma venda"}, "NivaTecno en el celular": {"en": "NivaTecno on a phone", "pt": "NivaTecno no celular"}, "Ej.: Laura, de Estudio Norte": {"en": "E.g.: Laura, from North Studio", "pt": "Ex.: Laura, do Estúdio Norte"}, "Idioma": {"en": "Language", "pt": "Idioma"}, "Secciones": {"en": "Sections", "pt": "Seções"}, "Resumen: más de 500 entrevistas en tres idiomas": {"en": "Summary: more than 500 interviews in three languages", "pt": "Resumo: mais de 500 entrevistas em três idiomas"}, "Áreas que conecto": {"en": "Teams I connect", "pt": "Áreas que conecto"}, "Ilustración de una grilla semanal de horas, con nombres ocultos": {"en": "Illustration of a weekly hours grid, with names hidden", "pt": "Ilustração de uma grade semanal de horas, com nomes ocultos"}, "Pantallas de Inglés Particular VP": {"en": "Inglés Particular VP screens", "pt": "Telas do Inglés Particular VP"}, "Pantallas de NivaTecno": {"en": "NivaTecno screens", "pt": "Telas do NivaTecno"}, "Módulos de la herramienta": {"en": "Tool modules", "pt": "Módulos da ferramenta"}, "Captura ampliada": {"en": "Enlarged screenshot", "pt": "Captura ampliada"}, "Juan Pereyra · Jefe de Personal": {"en": "Juan Pereyra · Head of People", "pt": "Juan Pereyra · Gerente de Pessoas"}, "Jefe de Personal y de Producto en Zelcar Games. Más de 500 entrevistas en distintos idiomas, una red de LinkedIn de más de 10 mil personas y herramientas propias de RR.HH.": {"en": "Head of People and Product at Zelcar Games. More than 500 interviews in several languages, a LinkedIn network of over 10,000 people and in-house HR tools.", "pt": "Gerente de Pessoas e Produto na Zelcar Games. Mais de 500 entrevistas em vários idiomas, uma rede no LinkedIn de mais de 10 mil pessoas e ferramentas próprias de RH."}}</script>
+<script>
+(function(){
+  var root=document.documentElement; root.classList.add('js');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* --- mundos: la página toma el color del proyecto visible --- */
+  var worlds={none:['--bg','--ink'],vp:['--vp-tint','--vp'],niva:['--niva-tint','--niva'],xera:['--xera-tint','--xera'],rh:['--rh-tint','--rh'],zg:['--zg-tint','--zg'],sel:['--sel-tint','--sel'],contacto:['--bg','--ink']};
+  function setWorld(w){
+    var cs=getComputedStyle(root), pair=worlds[w]||worlds.none;
+    root.style.setProperty('--tint',cs.getPropertyValue(pair[0]).trim());
+    root.style.setProperty('--pc',cs.getPropertyValue(pair[1]).trim());
+    var dark=root.getAttribute('data-theme')==='dark'||(!root.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+    root.style.setProperty('--pc-ink',((w==='none'||w==='contacto')&&dark)||w==='xera'?'#101218':'#FFFFFF');
+    document.querySelectorAll('[data-nav]').forEach(function(a){var on=a.dataset.nav===w;a.classList.toggle('on',on);if(on&&innerWidth<=720){var n=a.parentNode;n.scrollTo({left:n.scrollLeft+a.getBoundingClientRect().left-n.getBoundingClientRect().left-n.clientWidth/2+a.offsetWidth/2,behavior:'smooth'});}});
+  }
+  var current='none';
+  var sections=[].slice.call(document.querySelectorAll('[data-world]'));
+  function pickWorld(){
+    var mid=innerHeight*0.45, w='none';
+    sections.forEach(function(s){var r=s.getBoundingClientRect(); if(r.top<mid&&r.bottom>mid) w=s.dataset.world;});
+    if(location.hash==='#contacto'&&scrollY+innerHeight>=document.body.scrollHeight-4) w='none';
+    if(w!==current){current=w;setWorld(w);}
+    var h=document.body.scrollHeight-innerHeight; document.getElementById('progress').style.transform='scaleX('+(h>0?scrollY/h:0)+')';
+  }
+  addEventListener('scroll',pickWorld,{passive:true}); addEventListener('resize',pickWorld);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){setWorld(current)});
+  new MutationObserver(function(){setWorld(current)}).observe(root,{attributes:true,attributeFilter:['data-theme']});
+  setWorld('none'); pickWorld();
+
+  /* --- aparición: solo lo que está debajo del primer pantallazo --- */
+  var targets=[].slice.call(document.querySelectorAll('.rv,.reveal-title,.browser,.langs-card,.disc'));
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target);}})},{rootMargin:'0px 0px -12% 0px'});
+    targets.forEach(function(t){ if(t.getBoundingClientRect().top>innerHeight){t.classList.add('pre');io.observe(t);} });
+  }
+
+  /* --- mazo del hero sigue el mouse --- */
+  var deck=document.getElementById('deck');
+  if(deck&&!reduce&&matchMedia('(pointer:fine)').matches){
+    addEventListener('pointermove',function(e){var x=(e.clientX/innerWidth-.5)*18,y=(e.clientY/innerHeight-.5)*14;deck.style.setProperty('--mx',x+'px');deck.style.setProperty('--my',y+'px');});
+  }
+
+  /* --- galerías --- */
+  var lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap');
+  function openLb(img){lbImg.src=img.currentSrc||img.src;lbImg.alt=img.alt;lbCap.textContent=img.dataset.cap||'';lb.classList.add('open');document.getElementById('lbClose').focus();}
+  function closeLb(){lb.classList.remove('open');}
+  lb.addEventListener('click',function(e){if(e.target!==lbImg)closeLb()});
+  addEventListener('keydown',function(e){if(e.key==='Escape')closeLb()});
+
+  window.__initGallery=function(box){
+    var stage=box.closest('.stage'), imgs=[].slice.call(box.querySelectorAll('img')), tabs=stage.querySelector('.tabs'), cap=stage.querySelector('.caption'), url=stage.querySelector('[data-url]:not(img)');
+    var phone=stage.querySelector('.scr'), pimgs=phone?[].slice.call(phone.querySelectorAll('img')):[];
+    tabs.innerHTML=''; var i=0, timer=null, dur=5200, visible=false, hover=false;
+    stage.style.setProperty('--dur',dur+'ms');
+    imgs.forEach(function(im,k){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=im.dataset.tab;b.addEventListener('click',function(){show(k,true)});tabs.appendChild(b);});
+    function show(k,user){
+      i=(k+imgs.length)%imgs.length;
+      imgs.forEach(function(im,n){im.classList.toggle('on',n===i)});
+      [].forEach.call(tabs.children,function(b,n){b.classList.toggle('on',n===i);b.setAttribute('aria-selected',n===i);if(n===i){b.style.animation='none';b.offsetWidth;b.style.animation='';}});
+      cap.textContent=imgs[i].dataset.cap||''; if(url)url.textContent=imgs[i].dataset.url||'';
+      if(pimgs.length>1)pimgs.forEach(function(p,n){p.classList.toggle('on',n===i%pimgs.length)});
+      else if(pimgs[0])pimgs[0].classList.add('on');
+      restart(user);
+    }
+    function restart(){clearTimeout(timer); if(!reduce&&visible&&!hover) timer=setTimeout(function(){show(i+1)},dur);}
+    box.onclick=function(){openLb(imgs[i])};
+    stage.onmouseenter=function(){hover=true;stage.classList.add('paused');clearTimeout(timer)};
+    stage.onmouseleave=function(){hover=false;stage.classList.remove('paused');show(i)};
+    if('IntersectionObserver' in window){new IntersectionObserver(function(es){visible=es[0].isIntersecting;stage.classList.toggle('paused',!visible);restart();},{threshold:.35}).observe(stage);}
+    show(0);
+    (window.__galRefresh=window.__galRefresh||[]).push(function(){[].forEach.call(tabs.children,function(b,n){b.textContent=imgs[n].dataset.tab});cap.textContent=imgs[i].dataset.cap||'';});
+  };
+  document.querySelectorAll('[data-gallery]').forEach(window.__initGallery);
+
+
+  /* --- idioma --- */
+  var STR={
+    es:{hi:'Hola Juan',me:', soy ',msg:'Vi tu portfolio y me gustaría hablar con vos.',copy:'Copiar',copied:'Copiado',sel:'Seleccionado',ok:'Cumplimiento ilustrativo',off:'Feriado',
+        roles:['3D Artists','programadores Unreal','programadores Unity','backend','Level Designers','Game Designers','animadores']},
+    en:{hi:'Hi Juan',me:", I'm ",msg:"I saw your portfolio and I'd like to talk with you.",copy:'Copy',copied:'Copied',sel:'Selected',ok:'Illustrative compliance',off:'Holiday',
+        roles:['3D Artists','Unreal programmers','Unity programmers','backend developers','Level Designers','Game Designers','animators']},
+    pt:{hi:'Olá Juan',me:', sou ',msg:'Vi seu portfólio e gostaria de conversar com você.',copy:'Copiar',copied:'Copiado',sel:'Selecionado',ok:'Cumprimento ilustrativo',off:'Feriado',
+        roles:['3D Artists','programadores Unreal','programadores Unity','backend','Level Designers','Game Designers','animadores']}
+  };
+  var LANG='es', DICT={};
+  try{DICT=JSON.parse(document.getElementById('i18n').textContent)||{};}catch(e){}
+  var norm=function(h){return h.replace(/\s+/g,' ').trim();};
+  var INLINE={STRONG:1,EM:1,B:1,I:1,BR:1,SPAN:1,A:1,SMALL:1};
+  function isUnit(el){
+    if(!el.textContent.trim()) return false;
+    for(var c=el.firstElementChild;c;c=c.nextElementSibling){ if(!INLINE[c.tagName]||!isInlineDeep(c)) return false; }
+    return true;
+  }
+  function isInlineDeep(el){ for(var c=el.firstElementChild;c;c=c.nextElementSibling){ if(c.tagName==='svg'||c.tagName==='SVG') continue; if(!INLINE[c.tagName]||!isInlineDeep(c)) return false; } return true; }
+  var UNITS=[];
+  (function collect(el){
+    for(var c=el.firstElementChild;c;c=c.nextElementSibling){
+      if(/^(SCRIPT|STYLE|svg|SVG|TEXTAREA)$/.test(c.tagName)) continue;
+      if(isUnit(c)) UNITS.push({el:c,es:c.innerHTML,key:norm(c.innerHTML)}); else collect(c);
+    }
+  })(document.body);
+  var ATTRS=['alt','placeholder','aria-label','data-cap','data-tab','title'];
+  var ATTR_EL=[].slice.call(document.querySelectorAll('['+ATTRS.join('],[')+']')).map(function(el){var o={el:el,es:{}};ATTRS.forEach(function(a){if(el.hasAttribute(a))o.es[a]=el.getAttribute(a);});return o;});
+  var META=document.querySelector('meta[name="description"]'), META_ES=META?META.content:'', TITLE_ES=document.title;
+  var waMsgEl=document.getElementById('waMsg'), waTouched=false; waMsgEl.addEventListener('input',function(){waTouched=true;});
+  function tr(es,l){ if(l==='es') return es; var d=DICT[norm(es)]; return d&&d[l]?d[l]:es; }
+  function setLang(l,save){
+    if(!STR[l]) l='es'; LANG=l; document.documentElement.lang=l;
+    UNITS.forEach(function(u){ var h=l==='es'?u.es:tr(u.key,l); if(u.el.innerHTML!==h) u.el.innerHTML=h; });
+    ATTR_EL.forEach(function(o){ for(var a in o.es) o.el.setAttribute(a,tr(o.es[a],l)); });
+    if(META) META.content=tr(META_ES,l); document.title=tr(TITLE_ES,l);
+    if(!waTouched) waMsgEl.value=STR[l].msg;
+    document.querySelectorAll('.copy-btn').forEach(function(b){b.textContent=STR[l].copy;});
+    document.querySelectorAll('#week .c').forEach(function(c){c.title=c.style.getPropertyValue('--v')!=='0'?STR[l].ok:STR[l].off;});
+    document.querySelectorAll('.lang-pick button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l);});
+    (window.__galRefresh||[]).forEach(function(f){f();});
+    if(typeof waHref==='function') waHref();
+    if(typeof setWorld==='function') setWorld(current);
+    if(save){ try{localStorage.setItem('lang',l);}catch(e){} }
+  }
+  document.querySelectorAll('.lang-pick button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang,true);});});
+
+  /* --- contacto por WhatsApp --- */
+  var WA='5493425404668', waName=document.getElementById('waName'), waMsg=document.getElementById('waMsg'), waBtn=document.getElementById('waBtn');
+  function waHref(){
+    var L=STR[LANG], n=waName.value.trim(), m=waMsg.value.trim()||L.msg;
+    var t=L.hi+(n?L.me+n:'')+'. '+m;
+    waBtn.href='https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+  }
+  waName.addEventListener('input',waHref); waMsg.addEventListener('input',waHref); waHref();
+  document.getElementById('waForm').addEventListener('submit',function(e){e.preventDefault();waBtn.click();});
+  document.querySelectorAll('.copy-btn').forEach(function(b){b.addEventListener('click',function(){
+    var v=b.dataset.copy;
+    function done(t){b.textContent=t;setTimeout(function(){b.textContent=STR[LANG].copy},1600);}
+    function fallback(){var el=b.parentNode.querySelector('.sel-text');var r=document.createRange();r.selectNodeContents(el);var sl=getSelection();sl.removeAllRanges();sl.addRange(r);done(STR[LANG].sel);}
+    try{navigator.clipboard.writeText(v).then(function(){done(STR[LANG].copied)},fallback);}catch(err){fallback();}
+  });});
+
+  /* --- perfiles que rotan en la tarjeta del hero --- */
+  var ri=0;
+  if(!reduce) setInterval(function(){var roll=document.getElementById('roll');if(!roll)return;roll.classList.add('out');setTimeout(function(){var r=document.getElementById('roll'),roles=STR[LANG].roles;ri=(ri+1)%roles.length;r.textContent=roles[ri];r.classList.remove('out');},350);},2200);
+
+  /* --- grilla de RH (ilustrativa) --- */
+  var wk=document.getElementById('week'), lock=wk.querySelector('.lock');
+  var vals=[[92,88,96,70,90],[60,85,82,90,40],[96,94,90,92,95],[78,30,88,84,80],[90,92,58,96,88],[84,86,90,76,0],[70,92,94,88,90]];
+  vals.forEach(function(r){var n=document.createElement('span');n.className='n';wk.insertBefore(n,lock);r.forEach(function(v){var c=document.createElement('span');c.className='c';c.style.setProperty('--v',v);c.title=v?'Cumplimiento ilustrativo':'Feriado';wk.insertBefore(c,lock);});});
+  var start='es'; try{start=localStorage.getItem('lang')||'';}catch(e){}
+  if(!start){ var nl=(navigator.language||'es').slice(0,2).toLowerCase(); start=STR[nl]?nl:'es'; }
+  setLang(start,false);
+})();
+</script>
+
+</body>
+</html>
